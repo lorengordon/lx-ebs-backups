@@ -40,7 +40,7 @@ tmpfs                 498M     0  498M   0% /tmp
 ### Cautions:
 
 1. Do _not_ select any root filesystems (`/`, `/var`, etc. &mdash; any filesystem associated with the root LVM volume-group, really) for freezing. Doing so risks causing a system-hang event.
-1. If you set up multiple systems within a single account to leverage these scripts, it is **critical** that you offset each system's cron-jobs from the others'. AWS implements an account-wide API-call [rate-limit](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/query-api-troubleshooting.html#api-request-rate). _Each_ EBS backed up by this script is associated with several API-calls. the more EBSes and the more systems you have backing up EBSes at a given time, the sooner you hit the API-call rate-limit. This can manifest itself as "some systems succeed, some fail" (even though the systems are identical in ther backups-setups). This rate-limit has _not_ proven to be increasable via AWS support-request.
+1. If you set up multiple systems within a single account to leverage these scripts, it is **critical** that you offset each system's cron-jobs from the others'. AWS implements an account-wide API-call [rate-limit](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/query-api-troubleshooting.html#api-request-rate). _Each_ EBS backed up by this script is associated with several API-calls. the more EBSes and the more systems you have backing up EBSes at a given time, the sooner you hit the API-call rate-limit. This can manifest itself as "some systems succeed, some fail" (even though the systems are identical in their backups-setups). This rate-limit has _not_ proven to be increasable via AWS support-request.
 1. These scripts do not currently handle faults related to API-call rate-limits. If filesystems are selected for freezing and the API-calls error, it can cause the script to exit without having unfrozen one or more of the filesystems selected for I/O-freezing.
 
 ### Procedure
@@ -53,7 +53,7 @@ tmpfs                 498M     0  498M   0% /tmp
 2. Retrieve the SnapByCgroup.sh script 
     ~~~
     cd /root
-    git clone <url to git repo for LxEBSbackups>
+    git clone https://github.com/plus3it/lx-ebs-backups.git
     ~~~
 3. Test the script
     ~~~
@@ -113,7 +113,7 @@ But what if I have snapshots I created manually that I don't want deleted?  No p
 
 ### Procedure
 
-1. Set the how many days you want to retain snapshots in the [commonVars.env](README_commonVars.env.md) file.
+1. Set how many days you want to retain snapshots in the [commonVars.env](README_commonVars.env.md) file.
 1. Test the script
     ~~~
     /root/LxEBSbackups/MaintSnaps.sh
